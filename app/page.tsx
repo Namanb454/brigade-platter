@@ -148,33 +148,33 @@ const galleryItems = [
 
 /* ─── Component ────────────────────────────────────────────── */
 export default function Home() {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentIndex((prev: number) => (prev + 1) % launchesAndEvents.length);
-    }, 6000);
-    return () => clearInterval(timer);
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const currentItem = launchesAndEvents[currentIndex];
 
   return (
     <div className="min-h-screen bg-background font-sans selection:bg-primary/20 selection:text-secondary">
 
       {/* ─── NAVBAR ─── */}
-      <nav id="navbar" className="fixed top-0 z-50 w-full border-b border-white/10 bg-transparent transition-all duration-300">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
+      <nav id="navbar" className={`fixed top-0 z-50 w-full transition-all duration-300 ${isScrolled ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-secondary/5 py-4" : "bg-transparent border-b border-white/10 py-6"}`}>
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6">
           <a href="#" className="flex items-center gap-2.5">
             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary shadow-lg shadow-primary/20">
               <HomeIcon className="h-5 w-5 text-white" />
             </div>
-            <span className="text-xl font-extrabold tracking-tight text-white">Realnest</span>
+            <span className={`text-xl font-extrabold tracking-tight transition-colors duration-300 ${isScrolled ? "text-secondary" : "text-white"}`}>Realnest</span>
           </a>
 
           <div className="hidden items-center gap-8 lg:flex">
             {["Home", "Listing", "Property", "Pages"].map((label) => (
-              <button key={label} className="flex items-center gap-1 text-[13px] font-semibold text-white/80 transition-colors hover:text-primary">
+              <button key={label} className={`flex items-center gap-1 text-[13px] font-semibold transition-colors duration-300 ${isScrolled ? "text-secondary/70 hover:text-primary" : "text-white/80 hover:text-primary"}`}>
                 {label}
                 {label !== "Home" && <ChevronDown />}
               </button>
@@ -182,13 +182,13 @@ export default function Home() {
           </div>
 
           <div className="flex items-center gap-3">
-            <button className="hidden text-[13px] font-semibold text-white/80 transition-colors hover:text-primary lg:block">
+            <button className={`hidden text-[13px] font-semibold transition-colors duration-300 lg:block ${isScrolled ? "text-secondary/70 hover:text-primary" : "text-white/80 hover:text-primary"}`}>
               Login / Sign&nbsp;Up
             </button>
-            <button className="rounded-full bg-primary px-6 py-2.5 text-[13px] font-bold text-white shadow-lg shadow-primary/10 transition-all hover:bg-primary-dark hover:shadow-xl active:scale-95">
+            <button className={`rounded-full px-6 py-2.5 text-[13px] font-bold transition-all active:scale-95 shadow-lg ${isScrolled ? "bg-secondary text-white shadow-secondary/10 hover:shadow-secondary/20" : "bg-primary text-white shadow-primary/10 hover:shadow-primary/20 hover:bg-primary-dark"}`}>
               Add Listing ✦
             </button>
-            <button className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 lg:hidden text-white">
+            <button className={`flex h-10 w-10 items-center justify-center rounded-xl transition-all lg:hidden ${isScrolled ? "bg-secondary/5 text-secondary" : "bg-white/10 text-white"}`}>
               <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="6" x2="20" y2="6" /><line x1="4" y1="18" x2="20" y2="18" /></svg>
             </button>
           </div>
@@ -275,7 +275,7 @@ export default function Home() {
       </section>
 
       {/* ─── POPULAR LISTINGS ─── */}
-      <section id="popular-listings" className="bg-white py-24 md:py-12 px-6">
+      <section id="popular-listings" className="bg-white py-12 px-6">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -320,22 +320,11 @@ export default function Home() {
               </div>
             ))}
           </div>
-
-          <div className="mt-14 flex justify-center gap-2.5">
-            {[1, 2, 3].map((i) => (
-              <button key={i} className={`flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold transition-all ${i === 1 ? "bg-secondary text-white shadow-md" : "border border-neutral text-secondary/50 hover:border-primary hover:text-primary"}`}>
-                {i}
-              </button>
-            ))}
-            <button className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral text-secondary/50 hover:border-primary hover:text-primary transition-all">
-              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m9 18 6-6-6-6" /></svg>
-            </button>
-          </div>
         </div>
       </section>
 
       {/* ─── WHY TRUST BRIGADE ─── */}
-      <section id="trust" className="bg-white px-6 py-24 md:py-12">
+      <section id="trust" className="bg-white px-6 py-12">
         <div className="mx-auto max-w-7xl">
           <div className="mb-16 text-center">
             <div className="mb-4 flex items-center justify-center gap-2">
@@ -372,9 +361,9 @@ export default function Home() {
       </section>
 
       {/* ─── GUIDED SITE VISIT ─── */}
-      <section id="site-visit" className="px-6 py-20 md:py-12 md:pt-24 bg-background">
+      <section id="site-visit" className="md:px-6 py-12 md:py-12 md:pt-24 bg-background">
         <div className="mx-auto max-w-7xl">
-          <div className="relative overflow-hidden rounded-[3rem] bg-secondary p-8 md:p-16">
+          <div className="relative overflow-hidden md:rounded-[3rem] bg-secondary px-8 py-12 md:p-16">
             <div className="relative z-10 flex flex-col items-center gap-16 lg:flex-row lg:items-start lg:justify-between">
               {/* Left Column */}
               <div className="w-full lg:max-w-xl text-left">
@@ -457,7 +446,7 @@ export default function Home() {
       </section>
 
       {/* ─── BENTO GALLERY ─── */}
-      <section id="gallery" className="bg-white py-24 md:pt-12 md:pb-12">
+      <section id="gallery" className="bg-white py-12">
         <div className="mx-auto">
           <div className="mb-16 text-center">
             <div className="mb-4 flex items-center justify-center gap-2">
@@ -474,7 +463,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4 md:grid-rows-2 md:gap-3 h-auto md:h-[500px]">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4 md:grid-rows-2 md:gap-3 h-[150vh] md:h-[500px] md:px-0 px-4">
             {galleryItems.map((item, i) => (
               <div key={i} className={`group relative overflow-hidden rounded-2xl bg-neutral/10 ${item.spans}`}>
                 <Image
@@ -498,7 +487,7 @@ export default function Home() {
       </section>
 
       {/* ─── WHY BENGALURU ─── */}
-      <section id="bengaluru" className="bg-white px-6 py-24 md:pt-12 md:pb-12">
+      <section id="bengaluru" className="bg-white px-6 py-12">
         <div className="mx-auto max-w-7xl">
           <div className="mb-16 text-center">
             <div className="mb-4 flex items-center justify-center gap-2">
@@ -527,7 +516,7 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="mt-16 overflow-hidden rounded-[2rem] bg-secondary p-8 md:p-12">
+          <div className="mt-8 md:mt-16 overflow-hidden rounded-[2rem] bg-secondary p-8 md:p-12">
             <div className="grid grid-cols-2 gap-8 md:grid-cols-4 md:gap-0 md:divide-x md:divide-white/10">
               {bengaluruStats.map((s, i) => (
                 <div key={i} className="flex flex-col items-center text-center px-4">
@@ -541,7 +530,7 @@ export default function Home() {
       </section>
 
       {/* ─── ABOUT THE BUILDER ─── */}
-      <section id="about" className="bg-white px-6 py-24 md:py-12">
+      <section id="about" className="bg-white px-6 py-12">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col items-center gap-16 lg:flex-row">
             {/* Left side: Legacy Card */}
@@ -602,7 +591,7 @@ export default function Home() {
                 ))}
               </div>
 
-              <div className="mt-12 flex items-center gap-6">
+              <div className="mt-12 flex flex-col md:flex-row items-center gap-6">
                 <button className="rounded-full bg-secondary px-8 py-4 text-sm font-bold text-white shadow-xl shadow-secondary/10 transition-all hover:bg-black hover:shadow-2xl active:scale-95">
                   Explore Full Legacy →
                 </button>
@@ -616,7 +605,7 @@ export default function Home() {
       </section>
 
       {/* ─── HOMEBUYER'S GUIDE ─── */}
-      <section id="guide" className="px-6 py-24 md:pt-12 md:pb-24">
+      <section id="guide" className="md:px-6 px-4 py-12">
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 text-center">
             <div className="mb-4 flex items-center justify-center gap-2">
